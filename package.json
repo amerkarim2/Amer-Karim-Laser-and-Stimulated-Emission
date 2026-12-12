@@ -1,0 +1,10 @@
+{
+  "name": "amer-karim-laser-and-stimulated-emission",
+  "version": "1.0.0",
+  "description": "Laser physics: photon energy, population inversion, coherence length, beam divergence and pulse power - an Arabic physics study tool by Amer Karim",
+  "main": "lib.js",
+  "scripts": { "test": "node --test" },
+  "keywords": ["physics", "laser", "stimulated emission", "population inversion", "arabic", "thanawiya"],
+  "author": "Amer Karim",
+  "license": "MIT"
+}
