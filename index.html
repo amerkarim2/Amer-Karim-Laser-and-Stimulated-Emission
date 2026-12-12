@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>عامر كريم · الليزر والانبعاث المستحث</title>
+<meta name="description" content="حسابات الليزر: طاقة الفوتون، الانقلاب السكاني، طول التماسك، تباعد الحزمة، وقدرة النبضة.">
+<meta name="author" content="Amer Karim">
+<style>
+  :root { --ink:#4b3d57; --dim:#8d7f99; --pink:#c2648f; --lilac:#9b7ad0; --line:rgba(196,160,205,.32); --glass:rgba(255,255,255,.62); }
+  * { box-sizing:border-box; }
+  body {
+    margin:0; color:var(--ink); line-height:1.75;
+    font-family:"Segoe UI", Tahoma, "Noto Naskh Arabic", system-ui, sans-serif;
+    background:
+      radial-gradient(760px 520px at 88% -8%, #fbe0ee 0%, rgba(251,224,238,0) 62%),
+      radial-gradient(680px 520px at 6% 12%, #e6dcfb 0%, rgba(230,220,251,0) 60%),
+      radial-gradient(900px 700px at 50% 108%, #e3f0fd 0%, rgba(227,240,253,0) 65%),
+      linear-gradient(180deg, #fffafd 0%, #f8f3fe 52%, #f4f8ff 100%);
+    background-attachment:fixed;
+  }
+  header { max-width:860px; margin:0 auto; padding:44px 20px 6px; text-align:center; }
+  h1 { margin:0 0 8px; font-size:26px; font-weight:600; }
+  h1 span { color:var(--pink); }
+  .sub { margin:0 auto; max-width:660px; color:var(--dim); font-size:14.5px; }
+  main { max-width:860px; margin:0 auto; padding:8px 20px 40px; }
+  .card {
+    background:var(--glass); border:1px solid rgba(255,255,255,.9); border-radius:22px;
+    padding:20px 22px; margin:18px 0; box-shadow:0 12px 34px rgba(150,116,176,.13);
+    backdrop-filter:blur(14px) saturate(1.15); -webkit-backdrop-filter:blur(14px) saturate(1.15);
+  }
+  .card h2 { margin:0 0 2px; font-size:18px; font-weight:600; }
+  .card p.hint { margin:0 0 14px; color:var(--dim); font-size:13.5px; }
+  input[type=number] {
+    font-family:"Cascadia Mono", Consolas, "Courier New", monospace; font-size:15px; color:var(--ink);
+    background:rgba(255,255,255,.85); border:1px solid var(--line); border-radius:14px;
+    padding:9px 12px; width:104px; direction:ltr; text-align:left;
+  }
+  input[type=number]:focus { outline:2px solid rgba(194,100,143,.35); outline-offset:1px; }
+  .row { display:flex; flex-wrap:wrap; gap:10px 16px; align-items:center; }
+  .field { display:flex; align-items:center; gap:7px; font-size:14px; }
+  .ltr { direction:ltr; unicode-bidi:isolate; font-family:"Cascadia Mono", Consolas, "Courier New", monospace; }
+  .out { display:grid; gap:10px; grid-template-columns:1fr; margin-top:14px; }
+  @media (min-width:660px) { .out.two { grid-template-columns:1fr 1fr; } .out.three { grid-template-columns:1fr 1fr 1fr; } }
+  .cell { background:rgba(255,255,255,.72); border:1px solid var(--line); border-radius:14px; padding:10px 14px; }
+  .cell .k { color:var(--dim); font-size:12.5px; }
+  .cell .v { font-size:17px; color:#5d4b6b; direction:ltr; text-align:left; font-family:"Cascadia Mono", Consolas, "Courier New", monospace; }
+  .cell .v b { color:var(--pink); font-weight:600; }
+  .msg { min-height:20px; font-size:13.5px; margin-top:10px; }
+  .msg.bad { color:#c2517a; }
+  .msg.good { color:#6f8f76; }
+  footer { max-width:860px; margin:0 auto; padding:0 20px 44px; color:var(--dim); font-size:12.5px; text-align:center; }
+  @media (max-width:520px) { h1 { font-size:21px; } .card { padding:16px; border-radius:18px; } input[type=number] { width:86px; } }
+</style>
+</head>
+<body>
+<header>
+  <h1>عامر كريم <span>· الليزر والانبعاث المستحث</span></h1>
+  <p class="sub">خمس حاسبات للحاجة اللي بتفرق في الليزر: طاقة الفوتون، واستحالة الانقلاب السكاني بالتسخين، وطول التماسك، وتباعد الحزمة، وقدرة النبضة.</p>
+</header>
+
+<main>
+  <section class="card">
+    <h2>١. طاقة الفوتون</h2>
+    <p class="hint">الطول الموجي بالنانومتر، والطاقة تطلع بالجول وبالإلكترون فولت.</p>
+    <div class="row">
+      <span class="field"><label for="wl">الطول الموجي (nm)</label><input type="number" id="wl" value="632.8" step="0.1"></span>
+    </div>
+    <div class="out three">
+      <div class="cell"><div class="k">الطاقة (eV)</div><div class="v" id="evOut">-</div></div>
+      <div class="cell"><div class="k">الطاقة (J)</div><div class="v" id="jOut">-</div></div>
+      <div class="cell"><div class="k">التردد (THz)</div><div class="v" id="fOut">-</div></div>
+    </div>
+    <div class="msg" id="note1"></div>
+  </section>
+
+  <section class="card">
+    <h2>٢. الاتزان الحراري والانقلاب السكاني</h2>
+    <p class="hint">نسبة السكان في المستوى الأعلى للأسفل عند درجة حرارة معينة، ودرجة الحرارة اللي كانت هتحتاجها عشان توصل لنسبة مطلوبة.</p>
+    <div class="row">
+      <span class="field"><label for="upEv">المستوى الأعلى (eV)</label><input type="number" id="upEv" value="1.9589" step="0.0001"></span>
+      <span class="field"><label for="lowEv">المستوى الأسفل (eV)</label><input type="number" id="lowEv" value="0" step="0.0001"></span>
+      <span class="field"><label for="tempK">الحرارة (K)</label><input type="number" id="tempK" value="300" step="1"></span>
+      <span class="field"><label for="target">النسبة المطلوبة</label><input type="number" id="target" value="0.5" step="0.1"></span>
+    </div>
+    <div class="out two">
+      <div class="cell"><div class="k">النسبة <span class="ltr">N₂/N₁</span> عند هذه الحرارة</div><div class="v" id="ratioOut">-</div></div>
+      <div class="cell"><div class="k">فرق الطاقة (eV)</div><div class="v" id="gapOut">-</div></div>
+      <div class="cell"><div class="k">الحرارة اللازمة للنسبة المطلوبة (K)</div><div class="v" id="invTOut">-</div></div>
+      <div class="cell"><div class="k">الانقلاب السكاني</div><div class="v" id="verdictOut">-</div></div>
+    </div>
+    <div class="msg" id="note2"></div>
+  </section>
+
+  <section class="card">
+    <h2>٣. الضخ وكفاءته</h2>
+    <p class="hint">فوتون الضخ لازم يكون أعلى طاقة من فوتون الليزر، والفرق بينهم هو اللي بيتحول حرارة في البلورة.</p>
+    <div class="row">
+      <span class="field"><label for="pumpWl">طول موجة الضخ (nm)</label><input type="number" id="pumpWl" value="590" step="1"></span>
+      <span class="field"><label for="laseWl">طول موجة الليزر (nm)</label><input type="number" id="laseWl" value="632.8" step="0.1"></span>
+    </div>
+    <div class="out three">
+      <div class="cell"><div class="k">الكفاءة الكمية</div><div class="v" id="effOut">-</div></div>
+      <div class="cell"><div class="k">فوتون الضخ (eV)</div><div class="v" id="pumpEvOut">-</div></div>
+      <div class="cell"><div class="k">الفاقد (eV)</div><div class="v" id="lostOut">-</div></div>
+    </div>
+    <div class="msg" id="note3"></div>
+  </section>
+
+  <section class="card">
+    <h2>٤. التماسك وتباعد الحزمة</h2>
+    <p class="hint">عرض الخط بيحدد طول التماسك، وفتحة الخروج بتحدد قد إيه الحزمة بتتوسع مع المسافة.</p>
+    <div class="row">
+      <span class="field"><label for="cw">الطول الموجي (nm)</label><input type="number" id="cw" value="632.8" step="0.1"></span>
+      <span class="field"><label for="bw">عرض النطاق (nm)</label><input type="number" id="bw" value="0.001" step="0.001"></span>
+      <span class="field"><label for="ap">قطر الفتحة (mm)</label><input type="number" id="ap" value="1" step="0.1"></span>
+      <span class="field"><label for="dist">المسافة (m)</label><input type="number" id="dist" value="10" step="1"></span>
+    </div>
+    <div class="out two">
+      <div class="cell"><div class="k">طول التماسك (m)</div><div class="v" id="cohOut">-</div></div>
+      <div class="cell"><div class="k">زمن التماسك (s)</div><div class="v" id="cohTOut">-</div></div>
+      <div class="cell"><div class="k">نصف زاوية التباعد (mrad)</div><div class="v" id="angOut">-</div></div>
+      <div class="cell"><div class="k">قطر البقعة عند المسافة (mm)</div><div class="v" id="spotOut">-</div></div>
+    </div>
+    <div class="msg" id="note4"></div>
+  </section>
+
+  <section class="card">
+    <h2>٥. النبضة</h2>
+    <p class="hint">القدرة العالية بتيجي من قصر الزمن، مش من طاقة كبيرة.</p>
+    <div class="row">
+      <span class="field"><label for="pe">طاقة النبضة (J)</label><input type="number" id="pe" value="1" step="0.1"></span>
+      <span class="field"><label for="pd">مدة النبضة (ns)</label><input type="number" id="pd" value="10" step="1"></span>
+      <span class="field"><label for="pr">معدل التكرار (Hz)</label><input type="number" id="pr" value="10" step="1"></span>
+    </div>
+    <div class="out three">
+      <div class="cell"><div class="k">القدرة العظمى (W)</div><div class="v" id="peakOut">-</div></div>
+      <div class="cell"><div class="k">القدرة المتوسطة (W)</div><div class="v" id="avgOut">-</div></div>
+      <div class="cell"><div class="k">نسبة زمن التشغيل</div><div class="v" id="dutyOut">-</div></div>
+    </div>
+    <div class="msg" id="note5"></div>
+  </section>
+</main>
+
+<footer>
+  كل الأرقام من <span class="ltr">lib.js</span>، نفس الملف اللي الاختبارات بتشتغل عليه · مشروع من <b>عامر كريم</b> · <span class="ltr">MIT</span>
+</footer>
+
+<script src="lib.js?v=20261212"></script>
+<script>
+(function () {
+  function $(id) { return document.getElementById(id); }
+  function fmt(v) {
+    if (Object.is(v, -0)) v = 0;
+    if (v !== 0 && (Math.abs(v) >= 1e5 || Math.abs(v) < 1e-3)) return v.toExponential(3);
+    return String(Number(v.toPrecision(5)));
+  }
+  function bad(ids, msgId, err) {
+    ids.forEach(function (id) { $(id).textContent = '-'; });
+    var n = $(msgId); n.textContent = err.message; n.className = 'msg bad';
+  }
+  function good(msgId, text) {
+    var n = $(msgId); n.textContent = text; n.className = 'msg good';
+  }
+
+  function runPhoton() {
+    try {
+      var p = Laser.photon(Number($('wl').value));
+      $('evOut').innerHTML = '<b>' + fmt(p.energyEv) + '</b>';
+      $('jOut').textContent = fmt(p.energyJ);
+      $('fOut').textContent = fmt(p.frequencyHz / 1e12);
+      good('note1', 'فوتون طوله ' + fmt(Number($('wl').value)) + ' nm طاقته ' + fmt(p.energyEv) + ' eV.');
+    } catch (e) { bad(['evOut', 'jOut', 'fOut'], 'note1', e); }
+  }
+
+  function runPopulation() {
+    try {
+      var up = Number($('upEv').value), low = Number($('lowEv').value), t = Number($('tempK').value);
+      var r = Laser.thermalRatio(up, low, t);
+      $('ratioOut').innerHTML = '<b>' + fmt(r.ratio) + '</b>';
+      $('gapOut').textContent = fmt(r.gapEv);
+      var inv = null, invMsg = '';
+      try {
+        inv = Laser.inversionTemperature(up, low, Number($('target').value));
+        $('invTOut').textContent = fmt(inv.tempK);
+      } catch (e2) {
+        $('invTOut').textContent = '-';
+        invMsg = ' ' + e2.message + '.';
+      }
+      $('verdictOut').textContent = r.ratio < 1 ? 'مستحيل بالحرارة' : 'ممكن';
+      good('note2', 'عند ' + fmt(t) + ' K النسبة ' + fmt(r.ratio) + '، يعني المستوى الأعلى شبه فاضي.' + invMsg);
+    } catch (e) { bad(['ratioOut', 'gapOut', 'invTOut', 'verdictOut'], 'note2', e); }
+  }
+
+  function runPump() {
+    try {
+      var r = Laser.pumpEfficiency(Number($('pumpWl').value), Number($('laseWl').value));
+      $('effOut').innerHTML = '<b>' + fmt(r.efficiency * 100) + ' %</b>';
+      $('pumpEvOut').textContent = fmt(r.pumpPhotonEv);
+      $('lostOut').textContent = fmt(r.lostEv);
+      good('note3', 'من كل فوتون ضخ بيفضل ' + fmt(r.efficiency * 100) + ' % ليزر، والباقي ' + fmt(r.lostEv) + ' eV.');
+    } catch (e) { bad(['effOut', 'pumpEvOut', 'lostOut'], 'note3', e); }
+  }
+
+  function runBeam() {
+    try {
+      var c = Laser.coherence(Number($('cw').value), Number($('bw').value));
+      var b = Laser.beam(Number($('cw').value), Number($('ap').value), Number($('dist').value));
+      $('cohOut').innerHTML = '<b>' + fmt(c.lengthM) + '</b>';
+      $('cohTOut').textContent = fmt(c.timeS);
+      $('angOut').textContent = fmt(b.halfAngleMrad);
+      $('spotOut').textContent = fmt(b.spotDiameterM * 1000);
+      good('note4', 'التماسك ' + fmt(c.lengthM) + ' m، والبقعة عند ' + fmt(Number($('dist').value)) + ' m قطرها ' + fmt(b.spotDiameterM * 1000) + ' mm.');
+    } catch (e) { bad(['cohOut', 'cohTOut', 'angOut', 'spotOut'], 'note4', e); }
+  }
+
+  function runPulse() {
+    try {
+      var p = Laser.pulse(Number($('pe').value), Number($('pd').value), Number($('pr').value));
+      $('peakOut').innerHTML = '<b>' + fmt(p.peakPowerW) + '</b>';
+      $('avgOut').textContent = fmt(p.averagePowerW);
+      $('dutyOut').textContent = fmt(p.dutyCycle);
+      good('note5', 'القدرة العظمى ' + fmt(p.peakPowerW) + ' W والمتوسطة ' + fmt(p.averagePowerW) + ' W.');
+    } catch (e) { bad(['peakOut', 'avgOut', 'dutyOut'], 'note5', e); }
+  }
+
+  [['wl', runPhoton]].forEach(function (p) { $(p[0]).addEventListener('input', p[1]); });
+  ['upEv', 'lowEv', 'tempK', 'target'].forEach(function (id) { $(id).addEventListener('input', runPopulation); });
+  ['pumpWl', 'laseWl'].forEach(function (id) { $(id).addEventListener('input', runPump); });
+  ['cw', 'bw', 'ap', 'dist'].forEach(function (id) { $(id).addEventListener('input', runBeam); });
+  ['pe', 'pd', 'pr'].forEach(function (id) { $(id).addEventListener('input', runPulse); });
+
+  runPhoton(); runPopulation(); runPump(); runBeam(); runPulse();
+})();
+</script>
+</body>
+</html>
