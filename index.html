@@ -150,6 +150,7 @@
 <script>
 (function () {
   function $(id) { return document.getElementById(id); }
+  function iso(text) { return '\u2066' + text + '\u2069'; }
   function fmt(v) {
     if (Object.is(v, -0)) v = 0;
     if (v !== 0 && (Math.abs(v) >= 1e5 || Math.abs(v) < 1e-3)) return v.toExponential(3);
@@ -169,7 +170,7 @@
       $('evOut').innerHTML = '<b>' + fmt(p.energyEv) + '</b>';
       $('jOut').textContent = fmt(p.energyJ);
       $('fOut').textContent = fmt(p.frequencyHz / 1e12);
-      good('note1', 'فوتون طوله ' + fmt(Number($('wl').value)) + ' nm طاقته ' + fmt(p.energyEv) + ' eV.');
+      good('note1', 'فوتون طوله ' + iso(fmt(Number($('wl').value)) + ' nm') + ' طاقته ' + iso(fmt(p.energyEv) + ' eV') + '.');
     } catch (e) { bad(['evOut', 'jOut', 'fOut'], 'note1', e); }
   }
 
@@ -188,7 +189,7 @@
         invMsg = ' ' + e2.message + '.';
       }
       $('verdictOut').textContent = r.ratio < 1 ? 'مستحيل بالحرارة' : 'ممكن';
-      good('note2', 'عند ' + fmt(t) + ' K النسبة ' + fmt(r.ratio) + '، يعني المستوى الأعلى شبه فاضي.' + invMsg);
+      good('note2', 'عند ' + iso(fmt(t) + ' K') + ' النسبة ' + iso(fmt(r.ratio)) + '، يعني المستوى الأعلى شبه فاضي.' + invMsg);
     } catch (e) { bad(['ratioOut', 'gapOut', 'invTOut', 'verdictOut'], 'note2', e); }
   }
 
@@ -198,7 +199,7 @@
       $('effOut').innerHTML = '<b>' + fmt(r.efficiency * 100) + ' %</b>';
       $('pumpEvOut').textContent = fmt(r.pumpPhotonEv);
       $('lostOut').textContent = fmt(r.lostEv);
-      good('note3', 'من كل فوتون ضخ بيفضل ' + fmt(r.efficiency * 100) + ' % ليزر، والباقي ' + fmt(r.lostEv) + ' eV.');
+      good('note3', 'من كل فوتون ضخ بيفضل ' + iso(fmt(r.efficiency * 100) + ' %') + ' ليزر، والباقي ' + iso(fmt(r.lostEv) + ' eV') + '.');
     } catch (e) { bad(['effOut', 'pumpEvOut', 'lostOut'], 'note3', e); }
   }
 
@@ -210,7 +211,7 @@
       $('cohTOut').textContent = fmt(c.timeS);
       $('angOut').textContent = fmt(b.halfAngleMrad);
       $('spotOut').textContent = fmt(b.spotDiameterM * 1000);
-      good('note4', 'التماسك ' + fmt(c.lengthM) + ' m، والبقعة عند ' + fmt(Number($('dist').value)) + ' m قطرها ' + fmt(b.spotDiameterM * 1000) + ' mm.');
+      good('note4', 'التماسك ' + iso(fmt(c.lengthM) + ' m') + '، والبقعة عند ' + iso(fmt(Number($('dist').value)) + ' m') + ' قطرها ' + iso(fmt(b.spotDiameterM * 1000) + ' mm') + '.');
     } catch (e) { bad(['cohOut', 'cohTOut', 'angOut', 'spotOut'], 'note4', e); }
   }
 
@@ -220,7 +221,7 @@
       $('peakOut').innerHTML = '<b>' + fmt(p.peakPowerW) + '</b>';
       $('avgOut').textContent = fmt(p.averagePowerW);
       $('dutyOut').textContent = fmt(p.dutyCycle);
-      good('note5', 'القدرة العظمى ' + fmt(p.peakPowerW) + ' W والمتوسطة ' + fmt(p.averagePowerW) + ' W.');
+      good('note5', 'القدرة العظمى ' + iso(fmt(p.peakPowerW) + ' W') + ' والمتوسطة ' + iso(fmt(p.averagePowerW) + ' W') + '.');
     } catch (e) { bad(['peakOut', 'avgOut', 'dutyOut'], 'note5', e); }
   }
 
